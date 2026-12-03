@@ -1,0 +1,370 @@
+@import 'tailwindcss';
+
+:root {
+  --gallery-cream: #f7f1e5;
+  --linen-wall: #ede3cf;
+  --parquet-light: #ead7b7;
+  --parquet-dark: #dfc7a0;
+  --parquet-border: #c6ab7e;
+  --velvet-burgundy: #9e2a2b;
+  --velvet-burgundy-dark: #741b1c;
+  --antique-brass: #b6863a;
+  --antique-brass-dark: #886022;
+  --bankers-emerald: #235e4e;
+  --bankers-emerald-dark: #174236;
+  --spotlight-amber: #f6c453;
+  --ink-outline: #231e1a;
+  --ink-muted: #5d5145;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--linen-wall);
+    color: var(--ink-outline);
+    font-family:
+      'Inter',
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Picture-book French museum typography */
+.font-display {
+  font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+}
+
+.font-mono-ledger {
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm museum linen wall backdrop */
+.museum-wall-bg {
+  background-color: var(--linen-wall);
+  background-image:
+    radial-gradient(circle at 50% 12%, rgba(255, 250, 238, 0.72), transparent 65%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(35, 30, 26, 0.015) 0px,
+      rgba(35, 30, 26, 0.015) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(182, 134, 58, 0.025) 0px,
+      rgba(182, 134, 58, 0.025) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+/* Gallery placard & dossier card */
+.gallery-card {
+  background-color: var(--gallery-cream);
+  border: 1.5px solid #cbb692;
+  box-shadow:
+    0 2px 0 #cbb692,
+    0 8px 20px -8px rgba(35, 30, 26, 0.16);
+}
+
+.gallery-placard {
+  background: linear-gradient(180deg, #faf5eb 0%, #f3ead8 100%);
+  border: 1.5px solid var(--antique-brass);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 2px 0 rgba(136, 96, 34, 0.35);
+}
+
+/* Ornate brass museum picture frame around the 6x6 gallery */
+.museum-brass-frame {
+  background: linear-gradient(145deg, #cfa156 0%, #b6863a 48%, #8f6524 100%);
+  border: 2px solid var(--ink-outline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 219, 0.65),
+    inset 0 -2px 0 rgba(62, 42, 14, 0.45),
+    0 4px 0 var(--ink-outline),
+    0 14px 28px -8px rgba(35, 30, 26, 0.32);
+}
+
+/* Subtle herringbone oak parquet floor tiles */
+.parquet-light {
+  background-color: var(--parquet-light);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(182, 134, 58, 0.08) 0px,
+    rgba(182, 134, 58, 0.08) 3px,
+    transparent 3px,
+    transparent 8px
+  );
+}
+
+.parquet-dark {
+  background-color: var(--parquet-dark);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(136, 96, 34, 0.09) 0px,
+    rgba(136, 96, 34, 0.09) 3px,
+    transparent 3px,
+    transparent 8px
+  );
+}
+
+/* Guard flashlight beam sheen */
+.flashlight-beam {
+  background-color: rgba(246, 196, 83, 0.38);
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(255, 244, 204, 0.34) 0px,
+    rgba(255, 244, 204, 0.34) 4px,
+    rgba(246, 196, 83, 0.14) 4px,
+    rgba(246, 196, 83, 0.14) 10px
+  );
+  box-shadow: inset 0 0 0 1.5px rgba(217, 149, 26, 0.65);
+}
+
+/* Tactile Velvet, Brass & Cream buttons */
+.btn-velvet {
+  background: linear-gradient(180deg, #ae3233 0%, var(--velvet-burgundy) 100%);
+  color: #fdf9f0;
+  border: 1.5px solid var(--ink-outline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 3px 0 var(--velvet-burgundy-dark);
+  transition:
+    transform 110ms ease,
+    box-shadow 110ms ease,
+    filter 110ms ease;
+}
+
+.btn-velvet:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-velvet:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 1px 0 var(--velvet-burgundy-dark);
+}
+
+.btn-emerald {
+  background: linear-gradient(180deg, #2a6f5c 0%, var(--bankers-emerald) 100%);
+  color: #fdf9f0;
+  border: 1.5px solid var(--ink-outline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 3px 0 var(--bankers-emerald-dark);
+  transition:
+    transform 110ms ease,
+    box-shadow 110ms ease,
+    filter 110ms ease;
+}
+
+.btn-emerald:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-emerald:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--bankers-emerald-dark);
+}
+
+.btn-brass {
+  background: linear-gradient(180deg, #f9f2e3 0%, #efe2c8 100%);
+  color: var(--ink-outline);
+  border: 1.5px solid var(--antique-brass-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 0 #b99963;
+  transition:
+    transform 100ms ease,
+    box-shadow 100ms ease,
+    background-color 120ms ease;
+}
+
+.btn-brass:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fffaf0 0%, #f4e8cf 100%);
+}
+
+.btn-brass:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #b99963;
+}
+
+.btn-brass:disabled,
+.btn-velvet:disabled,
+.btn-emerald:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Juicy picture-book heist animations */
+@keyframes cat-hop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-5px) scale(1.06, 0.96);
+  }
+  75% {
+    transform: translateY(1px) scale(0.97, 1.03);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vase-shake {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-10deg) scale(1.08);
+  }
+  55% {
+    transform: rotate(9deg) scale(1.04);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes bonk-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spotlight-pulse {
+  0%,
+  100% {
+    opacity: 0.84;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes busted-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(5px) rotate(1deg);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes wax-seal-pop {
+  0% {
+    transform: scale(0.6) rotate(-14deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes noise-ripple {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes rope-gleam {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgba(246, 196, 83, 0.65));
+    transform: translateY(0);
+  }
+  50% {
+    filter: drop-shadow(0 0 7px rgba(35, 94, 78, 0.85));
+    transform: translateY(-2px);
+  }
+}
+
+.animate-cat-hop {
+  animation: cat-hop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-vase-shake {
+  animation: vase-shake 340ms ease-out;
+}
+
+.animate-bonk-spin {
+  transform-origin: 50% 24%;
+  animation: bonk-spin 2.6s linear infinite;
+}
+
+.animate-spotlight-pulse {
+  animation: spotlight-pulse 2.2s ease-in-out infinite;
+}
+
+.animate-busted-shake {
+  animation: busted-shake 380ms ease-in-out;
+}
+
+.animate-wax-seal {
+  animation: wax-seal-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-noise-ripple {
+  animation: noise-ripple 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-rope-gleam {
+  animation: rope-gleam 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cat-hop,
+  .animate-vase-shake,
+  .animate-bonk-spin,
+  .animate-spotlight-pulse,
+  .animate-busted-shake,
+  .animate-wax-seal,
+  .animate-noise-ripple,
+  .animate-rope-gleam {
+    animation: none !important;
+    transition: none !important;
+  }
+}
